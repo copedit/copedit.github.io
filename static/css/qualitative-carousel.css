@@ -1,0 +1,166 @@
+/* Keep the enlarged figures inside a shared frame sized to the tallest image. */
+.qualitative-results {
+  position: relative;
+  left: 50%;
+  width: min(1280px, calc(100vw - 48px));
+  margin-top: 34px;
+  transform: translateX(-50%);
+}
+.qualitative-results > .subsection-title { margin-bottom: 14px; }
+#qualitative-carousel {
+  --figure-ratio: 4256 / 2266;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  gap: 4px 16px;
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+#qualitative-carousel .qualitative-track {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+#qualitative-carousel .qualitative-slide { margin: 0; }
+#qualitative-carousel .media-slot[data-image] {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: var(--figure-ratio);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#qualitative-carousel .figure-open { height: 100%; }
+#qualitative-carousel .media-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+#qualitative-carousel figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.6em;
+  margin: 8px auto 0;
+  color: #59617b;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}
+#qualitative-carousel .carousel-prev,
+#qualitative-carousel .carousel-next {
+  grid-row: 1;
+  align-self: center;
+  transform: translateY(-16px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e5e4f1;
+  border-radius: 50%;
+  background: #fff;
+  color: #6763a7;
+  box-shadow: 0 3px 10px #45497512;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, box-shadow .18s;
+}
+#qualitative-carousel .carousel-prev { grid-column: 1; }
+#qualitative-carousel .carousel-next { grid-column: 3; }
+#qualitative-carousel .carousel-prev svg,
+#qualitative-carousel .carousel-next svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#qualitative-carousel .carousel-pagination {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+}
+#qualitative-carousel .carousel-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+#qualitative-carousel .carousel-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 10px;
+  background: #d2d4e7;
+  transition: width .18s, background .18s;
+}
+#qualitative-carousel .carousel-dot[aria-current="true"]::before {
+  width: 24px;
+  background: linear-gradient(100deg, #567dca, #8b65b8);
+}
+@media (hover: hover) and (pointer: fine) {
+  #qualitative-carousel .carousel-prev:hover,
+  #qualitative-carousel .carousel-next:hover {
+    background: #f4f3fc;
+    border-color: #c8c4e9;
+    box-shadow: 0 4px 13px #45497520;
+  }
+  #qualitative-carousel .carousel-dot:hover::before { background: #938dc6; }
+}
+@media (max-width: 700px) {
+  .qualitative-results {
+    left: auto;
+    width: 100%;
+    margin-top: 30px;
+    transform: none;
+  }
+  #qualitative-carousel {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    column-gap: 10px;
+    padding: 0 8px;
+  }
+  #qualitative-carousel .qualitative-track { grid-column: 1 / -1; }
+  #qualitative-carousel .carousel-prev,
+  #qualitative-carousel .carousel-next {
+    grid-row: 2;
+    width: 32px;
+    height: 32px;
+    transform: none;
+  }
+  #qualitative-carousel .carousel-prev svg,
+  #qualitative-carousel .carousel-next svg { width: 16px; height: 16px; }
+  #qualitative-carousel figcaption { min-height: 3.2em; margin-top: 8px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #qualitative-carousel *, #qualitative-carousel *::before { transition: none; }
+}
+@media print {
+  .qualitative-results { left: auto; width: 100%; transform: none; }
+  #qualitative-carousel { display: block; padding: 0; }
+  #qualitative-carousel .qualitative-track { overflow: visible; }
+  #qualitative-carousel .qualitative-slide,
+  #qualitative-carousel .qualitative-slide[hidden] { display: block !important; break-inside: avoid; margin-bottom: 24px; }
+  #qualitative-carousel .carousel-prev,
+  #qualitative-carousel .carousel-next,
+  #qualitative-carousel .carousel-pagination { display: none; }
+}

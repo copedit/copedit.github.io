@@ -1,0 +1,58 @@
+(() => {
+  "use strict";
+  const config = window.COPEDIT_CONFIG || {};
+  Object.entries(config.links || {}).forEach(([key, url]) => { const link = document.getElementById(`${key}-link`); if (link && url) link.href = url; });
+  const dialog = document.getElementById("figure-lightbox");
+  const dialogImage = dialog.querySelector("img");
+  let figureTrigger;
+  const closeLightbox = () => dialog.close();
+  dialog.querySelector("button").addEventListener("click", closeLightbox);
+  dialog.addEventListener("click", event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeLightbox(); } });
+  dialog.addEventListener("close", () => { document.body.classList.remove("lightbox-open"); figureTrigger?.focus({preventScroll:true}); });
+  function openFigure(button, img, caption) {
+    figureTrigger = button;
+    dialogImage.src = img.src;
+    dialogImage.alt = img.alt;
+    dialog.querySelector(".lightbox-caption").textContent = caption;
+    dialog.showModal();
+    document.body.classList.add("lightbox-open");
+  }
+  document.querySelectorAll("[data-image]").forEach(slot => {
+    const path = config.images?.[slot.dataset.image];
+    if (!path) return;
+    const caption = slot.closest("figure")?.querySelector("figcaption")?.textContent || slot.querySelector(".placeholder-title").textContent;
+    const img = new Image();
+    img.alt = caption; img.decoding = "async";
+    img.addEventListener("load", () => {
+      const button = document.createElement("button");
+      button.className = "figure-open"; button.type = "button";
+      button.setAttribute("aria-label", `Enlarge figure: ${caption}`);
+      button.addEventListener("click", () => openFigure(button, img, caption));
+      button.append(img); slot.replaceChildren(button); slot.classList.add("has-media");
+    }, {once:true});
+    img.addEventListener("error", () => {slot.classList.add("load-error"); slot.querySelector(".media-placeholder span:last-child").textContent = "Figure could not be loaded";}, {once:true});
+    img.src = path;
+  });
+  const bibtex = (config.bibtex || "").trim();
+  const copy = document.getElementById("copy-bibtex");
+  const bibtexCode = document.getElementById("bibtex-code");
+  bibtexCode.textContent = bibtex;
+  if (bibtex) {
+    copy.hidden = false; bibtexCode.parentElement.setAttribute("aria-label", "BibTeX citation");
+    copy.addEventListener("click", async () => {
+      const status = document.getElementById("copy-status");
+      try { await navigator.clipboard.writeText(bibtex); copy.textContent = "Copied"; status.textContent = "Citation copied."; setTimeout(() => {copy.textContent = "Copy";}, 1800); }
+      catch { const range = document.createRange(); range.selectNodeContents(bibtexCode); const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); copy.textContent = "Text selected"; status.textContent = "Press Control C or Command C to copy the selected citation."; }
+    });
+  }
+  const back = document.querySelector(".back-to-top");
+  const updateTop = () => {back.hidden = window.scrollY < 650;};
+  window.addEventListener("scroll", updateTop, {passive:true}); updateTop();
+  if ("IntersectionObserver" in window) {
+    const links = [...document.querySelectorAll(".nav-links a")];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {if (entry.isIntersecting) links.forEach(link => {if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");});});
+    }, {rootMargin:"-18% 0px -55% 0px", threshold:0});
+    document.querySelectorAll("main section[id]").forEach(section => observer.observe(section));
+  }
+})();
