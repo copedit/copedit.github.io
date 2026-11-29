@@ -60,7 +60,7 @@
 .analysis-tabs{display:flex;align-items:center;justify-content:center;gap:12px;padding:17px 20px;background:#f8f9fc;border-radius:22px 22px 0 0}
 .analysis-tabs [role="tab"]{min-height:44px;max-width:100%;padding:10px 24px;border:1px solid transparent;border-radius:999px;background:#eceef3;color:#62687a;font-size:16px;font-weight:650;line-height:1.4;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
 .analysis-tabs [role="tab"]:hover{background:#e5e7f0;color:#4d5270}
-.analysis-tabs [role="tab"][aria-selected="true"]{background:linear-gradient(110deg,#c5e0f3 0%,#cbd4f1 48%,#daceef 100%);color:#454777;border-color:#c9cde9;box-shadow:0 3px 10px #6e72b822,inset 0 1px 0 #ffffff70}
+.analysis-tabs [role="tab"][aria-selected="true"]{background:linear-gradient(110deg,#5076b3 0%,#686fba 48%,#8b65b0 100%);color:#fff;border-color:#7c7eb5;box-shadow:0 3px 10px #6e72b822,inset 0 1px 0 #ffffff40}
 .analysis-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;width:100%;gap:22px;margin:0}
 .analysis-grid.is-tabbed{gap:0}
 .analysis-grid.is-tabbed>.analysis-card{grid-area:1/1}
