@@ -1,6 +1,23 @@
 (() => {
   "use strict";
   const config = window.COPEDIT_CONFIG || {};
+  const researchDropdown = document.querySelector(".research-dropdown");
+  if (researchDropdown) {
+    const researchToggle = researchDropdown.querySelector("summary");
+    document.addEventListener("click", event => {
+      if (!researchDropdown.contains(event.target) || event.target.closest(".research-menu a")) researchDropdown.open = false;
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && researchDropdown.open) {
+        const restoreFocus = researchDropdown.contains(document.activeElement);
+        researchDropdown.open = false;
+        if (restoreFocus) researchToggle.focus();
+      }
+    });
+    researchDropdown.addEventListener("focusout", event => {
+      if (!researchDropdown.contains(event.relatedTarget)) researchDropdown.open = false;
+    });
+  }
   Object.entries(config.links || {}).forEach(([key, url]) => { const link = document.getElementById(`${key}-link`); if (link && url) link.href = url; });
   const dialog = document.getElementById("figure-lightbox");
   const dialogImage = dialog.querySelector("img");
@@ -49,7 +66,7 @@
   const updateTop = () => {back.hidden = window.scrollY < 650;};
   window.addEventListener("scroll", updateTop, {passive:true}); updateTop();
   if ("IntersectionObserver" in window) {
-    const links = [...document.querySelectorAll(".nav-links a")];
+    const links = [...document.querySelectorAll('.nav-links > a[href^="#"]')];
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {if (entry.isIntersecting) links.forEach(link => {if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");});});
     }, {rootMargin:"-18% 0px -55% 0px", threshold:0});
