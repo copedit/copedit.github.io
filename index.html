@@ -185,22 +185,28 @@
 
     <section class="page-section" id="analysis" aria-labelledby="analysis-title"><div class="container page-width">
       <h2 class="section-title" id="analysis-title">Analysis</h2><p class="section-intro">What do completeness-aware prompts learn?</p>
-      <div class="analysis-grid">
-        <article class="analysis-card">
-          <div class="analysis-card-heading"><span class="analysis-number" aria-hidden="true">01</span><h3>Salient Regions</h3></div>
-          <p>Completeness-perception tasks capture <strong class="analysis-emphasis">global anatomy</strong> and <strong class="analysis-emphasis">modality-specific lesion cues</strong>.</p>
-          <div class="analysis-visuals">
-            <figure class="paper-figure"><div class="media-slot analysis-slot" data-image="analysisAttention"><div class="media-placeholder"><span class="placeholder-title">Salient regions</span><span>Loading figure…</span></div></div><figcaption class="sr-only">Source MRI and GradCAM maps for the three completeness-perception tasks.</figcaption></figure>
-          </div>
-        </article>
-        <article class="analysis-card">
-          <div class="analysis-card-heading"><span class="analysis-number" aria-hidden="true">02</span><h3>Prompt Token Distribution</h3></div>
-          <p>Prompt tokens organize by <strong class="analysis-emphasis">missing count</strong> and <strong class="analysis-emphasis">modality identity</strong>, revealing structured completeness-aware representations.</p>
-          <div class="analysis-visuals prompt-distributions">
-            <figure class="paper-figure"><div class="media-slot analysis-slot" data-image="analysisPromptCount"><div class="media-placeholder"><span class="placeholder-title">Missing-count prompt tokens</span><span>Loading figure…</span></div></div><figcaption>Missing count</figcaption></figure>
-            <figure class="paper-figure"><div class="media-slot analysis-slot" data-image="analysisPromptPosition"><div class="media-placeholder"><span class="placeholder-title">Modality-identity prompt tokens</span><span>Loading figure…</span></div></div><figcaption>Modality identity</figcaption></figure>
-          </div>
-        </article>
+      <div class="analysis-switcher">
+        <div class="analysis-tabs" role="tablist" aria-label="Analysis views" hidden>
+          <button type="button" id="analysis-tab-regions" role="tab" aria-controls="analysis-panel-regions" aria-selected="true">Salient Regions</button>
+          <button type="button" id="analysis-tab-prompts" role="tab" aria-controls="analysis-panel-prompts" aria-selected="false" tabindex="-1">Prompt Token Distribution</button>
+        </div>
+        <div class="analysis-grid">
+          <article class="analysis-card" id="analysis-panel-regions">
+            <div class="analysis-card-heading"><span class="analysis-number" aria-hidden="true">01</span><h3>Salient Regions</h3></div>
+            <p>Completeness-perception tasks capture <strong class="analysis-emphasis">global anatomy</strong> and <strong class="analysis-emphasis">modality-specific lesion cues</strong>.</p>
+            <div class="analysis-visuals">
+              <figure class="paper-figure"><div class="media-slot analysis-slot" data-image="analysisAttention"><div class="media-placeholder"><span class="placeholder-title">Salient regions</span><span>Loading figure…</span></div></div><figcaption class="sr-only">Source MRI and GradCAM maps for the three completeness-perception tasks.</figcaption></figure>
+            </div>
+          </article>
+          <article class="analysis-card" id="analysis-panel-prompts">
+            <div class="analysis-card-heading"><span class="analysis-number" aria-hidden="true">02</span><h3>Prompt Token Distribution</h3></div>
+            <p>Prompt tokens organize by <strong class="analysis-emphasis">missing count</strong> and <strong class="analysis-emphasis">modality identity</strong>, revealing structured completeness-aware representations.</p>
+            <div class="analysis-visuals prompt-distributions">
+              <figure class="paper-figure"><div class="media-slot analysis-slot" data-image="analysisPromptCount"><div class="media-placeholder"><span class="placeholder-title">Missing-count prompt tokens</span><span>Loading figure…</span></div></div><figcaption>Missing count</figcaption></figure>
+              <figure class="paper-figure"><div class="media-slot analysis-slot" data-image="analysisPromptPosition"><div class="media-placeholder"><span class="placeholder-title">Modality-identity prompt tokens</span><span>Loading figure…</span></div></div><figcaption>Modality identity</figcaption></figure>
+            </div>
+          </article>
+        </div>
       </div>
     </div></section>
     <section class="page-section citation-section" id="bibtex" aria-labelledby="bibtex-title"><div class="container text-width"><div class="citation-heading"><h2 class="section-title" id="bibtex-title">BibTeX</h2><button type="button" class="copy-button" id="copy-bibtex" hidden>Copy</button></div><pre class="bibtex-box" aria-label="BibTeX citation"><code id="bibtex-code"></code></pre><p class="sr-only" id="copy-status" role="status"></p></div></section>

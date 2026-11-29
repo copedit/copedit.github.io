@@ -55,8 +55,18 @@
 @media(forced-colors:active){.highlight-value{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}
 @media print{.highlight-value{background:none;color:#403e77;-webkit-text-fill-color:#403e77}}
 .qualitative-results{margin-top:43px}.qualitative-results>.paper-figure+.paper-figure{margin-top:27px}
-/* Analysis uses two matching, vertically stacked blue-purple figure cards. */
-.analysis-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;width:80%;max-width:864px;gap:22px;margin:26px auto 0}
+/* Two analysis views share one stable-height panel beneath a soft gradient tab bar. */
+.analysis-switcher{width:80%;max-width:864px;margin:26px auto 0}
+.analysis-tabs{display:flex;align-items:center;justify-content:center;gap:12px;padding:17px 20px;background:#f8f9fc;border-radius:22px 22px 0 0}
+.analysis-tabs [role="tab"]{min-height:44px;max-width:100%;padding:10px 24px;border:1px solid transparent;border-radius:999px;background:#eceef3;color:#62687a;font-size:16px;font-weight:650;line-height:1.4;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.analysis-tabs [role="tab"]:hover{background:#e5e7f0;color:#4d5270}
+.analysis-tabs [role="tab"][aria-selected="true"]{background:linear-gradient(110deg,#c5e0f3 0%,#cbd4f1 48%,#daceef 100%);color:#454777;border-color:#c9cde9;box-shadow:0 3px 10px #6e72b822,inset 0 1px 0 #ffffff70}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;width:100%;gap:22px;margin:0}
+.analysis-grid.is-tabbed{gap:0}
+.analysis-grid.is-tabbed>.analysis-card{grid-area:1/1}
+.analysis-grid.is-tabbed>.analysis-card[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+@media(max-width:700px){.analysis-switcher{width:100%}.analysis-tabs{gap:8px;padding:14px 10px}.analysis-tabs [role="tab"]{padding:9px 14px;font-size:14px}.analysis-tabs [role="tab"]:first-child{flex:0 1 39%}.analysis-tabs [role="tab"]:last-child{flex:0 1 61%}}
+@media print{.analysis-tabs{display:none!important}.analysis-grid.is-tabbed{gap:22px}.analysis-grid.is-tabbed>.analysis-card{grid-area:auto;visibility:visible!important;break-inside:avoid}}
 .analysis-card{min-width:0;display:flex;flex-direction:column;padding:22px;border:1px solid #dce0f0;border-radius:22px;background:linear-gradient(125deg,#f4f7fe,#f8f4fc);box-shadow:0 8px 25px #53628f08}
 .analysis-card-heading{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .analysis-number{display:flex;align-items:center;justify-content:center;flex:0 0 39px;height:39px;border:1px solid #d7d7ee;border-radius:12px;background:#ffffffb8;color:#6663ae;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}

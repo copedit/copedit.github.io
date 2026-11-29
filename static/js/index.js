@@ -1,6 +1,40 @@
 (() => {
   "use strict";
   const config = window.COPEDIT_CONFIG || {};
+  const analysisTabs = document.querySelector(".analysis-tabs");
+  if (analysisTabs) {
+    const tabs = [...analysisTabs.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+    const selectAnalysis = index => {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].setAttribute("aria-hidden", String(!selected));
+        panels[i].inert = !selected;
+        panels[i].tabIndex = selected ? 0 : -1;
+      });
+    };
+    tabs.forEach((tab, index) => {
+      panels[index].setAttribute("role", "tabpanel");
+      panels[index].setAttribute("aria-labelledby", tab.id);
+      tab.addEventListener("click", () => selectAnalysis(index));
+      tab.addEventListener("keydown", event => {
+        let next;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectAnalysis(next);
+        tabs[next].focus();
+      });
+    });
+    selectAnalysis(0);
+    analysisTabs.nextElementSibling.classList.add("is-tabbed");
+    analysisTabs.hidden = false;
+  }
   const researchDropdown = document.querySelector(".research-dropdown");
   if (researchDropdown) {
     const researchToggle = researchDropdown.querySelector("summary");
